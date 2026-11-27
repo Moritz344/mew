@@ -1,0 +1,14 @@
+@if (menuSelected()) {
+  <app-menu (close)="this.menuSelected.set(false)"></app-menu>
+}
+
+<div class="container">
+  <div class="options-left">
+    <button class="titlebutton-no-bg" [disabled]="settings.isLoading()" (click)="onRandomImage()" ><img src="dice.svg"></button>
+    <button class="titlebutton-no-bg" (click)="onInfo()" ><img src="info.svg"></button>
+  </div>
+  <div class="options-right">
+    <button class="menu" (click)="onMenu()" [class.selected]="menuSelected()"><img src="menu.svg"></button>
+    <button class="titlebutton" (click)="onClose()"><img src="close.svg"></button>
+  </div>
+</div>

@@ -1,0 +1,123 @@
+.container{
+  position: fixed;
+  display: flex;
+  justify-content: center;
+  right: 0px;
+  z-index: 1000;
+  left: 0;
+  height: 50px;
+  background-color: var(--header-bg-color);
+  -webkit-app-region: drag;
+}
+
+.options-left {
+  display: flex;
+  position: absolute;
+  justify-content:center;
+  flex-direction: row;
+  gap: 0px;
+  top: 10px;
+  left: 10px;
+}
+.options-right {
+  display: flex;
+  position: absolute;
+  justify-content:center;
+  flex-direction: row;
+  margin-top: 5px;
+  gap: 10px;
+  top: 10px;
+  right: 10px;
+}
+
+.titlebutton {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  padding: 10px;
+  width: 25px;
+  height: 25px;
+  background-color: var(--border-color);
+  -webkit-app-region: no-drag;
+  user-select: none;
+}
+
+.titlebutton-no-bg {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  padding: 10px;
+  background-color: transparent;
+  -webkit-app-region: no-drag;
+  user-select: none;
+}
+
+.titlebutton-no-bg:hover {
+  background-color: var(--button-color)
+}
+
+.options-right img{
+  width: 30px;
+  height: 20px;
+}
+
+.menu {
+  display: flex;
+  justify-content: center;
+  border-radius: 10px;
+  width: 30px;
+  align-items: center;
+  padding: 0;
+  height: 27px;
+  background: transparent;
+  -webkit-app-region: no-drag;
+}
+
+.menu img {
+  width: 19px;
+  height: 19px;
+}
+
+
+.options-right .menu.selected {
+  background-color: var(--button-color);
+}
+
+.options-right button:hover{
+  background-color: var(--button-color);
+}
+
+.options-middle {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  align-items: center;
+}
+
+img {
+  filter: brightness(0) invert(1);
+}
+
+.options-middle button {
+  display: flex;
+  align-items: center;
+  background: transparent;
+  height: 40px;
+  font-weight: bold;
+  user-select: none;
+  font-size: 18px;
+  color: white;
+  -webkit-app-region: no-drag;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.options-middle button:hover{
+  background: var(--button-color);
+}
+
+.options-middle button.selected {
+  background: var(--button-color);
+}

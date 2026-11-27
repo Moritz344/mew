@@ -1,0 +1,40 @@
+{
+  "name": "random-cat",
+  "version": "0.0.0",
+  "main":"main.js",
+  "scripts": {
+    "ng": "ng",
+    "start": "concurrently \"ng serve\" \"wait-on http://localhost:4200 && npm run electron-dev\"",
+    "release": "standard-version",
+    "build": "ng build",
+    "electron-dev": "cross-env ELECTRON_DEV=true electron .",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test"
+  },
+  "private": true,
+  "packageManager": "npm@12.2.3",
+  "dependencies": {
+    "@angular/common": "^22.1.0",
+    "@angular/compiler": "^22.1.0",
+    "@angular/core": "^22.1.0",
+    "@angular/forms": "^22.1.0",
+    "@angular/platform-browser": "^22.1.0",
+    "@angular/router": "^22.1.0",
+    "concurrently": "^10.0.7",
+    "cross-env": "^10.1.0",
+    "electron": "^45.5.0",
+    "rxjs": "~7.8.0",
+    "standard-version": "^9.5.0",
+    "tslib": "^2.3.0",
+    "wait-on": "^9.5.1"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.1.8",
+    "@angular/cli": "^22.1.8",
+    "@angular/compiler-cli": "^22.1.0",
+    "jsdom": "^28.0.0",
+    "prettier": "^3.8.1",
+    "typescript": "~6.0.2",
+    "vitest": "^4.0.8"
+  }
+}

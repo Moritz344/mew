@@ -1,0 +1,5 @@
+<app-topbar></app-topbar>
+
+<div class="container">
+  <img [src]="settings.currentCatImageData().url" (load)="settings.isLoading.set(false)">
+</div>
