@@ -16,6 +16,6 @@ export class Api {
   public readonly baseUrl = signal<string>('https://cataas.com');
 
   getRandomCatImage(): Observable<CatImageData> {
-    return this.http.get<CatImageData>(this.baseUrl() + "/cat?position=center")
+    return this.http.get<CatImageData>(this.baseUrl() + "/cat")
   }
 }
