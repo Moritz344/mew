@@ -15,12 +15,18 @@ export class Settings {
   });
   public isLoading = signal<boolean>(true);
 
+  getBetterDateFormat() {
+        return new Date(this.currentCatImageData().created_at).toLocaleDateString()
+  }
+
   initRandomCat() {
     this.api.getRandomCatImage().subscribe({
       next: (response: any) => {
         this.currentCatImageData.set(response);
+        console.log(response);
       },
       error: (error: any) => {
+        this.isLoading.set(false);
         console.log(error);
       }
     })
