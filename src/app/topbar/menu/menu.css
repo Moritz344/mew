@@ -35,6 +35,6 @@
   border-radius: 0 0 10px 10px;
 }
 
-button:hover{
-  background-color: rgba(255, 255, 255, 0.07);
+.round:hover{
+  background-color: var(--hover-color);
 }
