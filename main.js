@@ -1,5 +1,7 @@
-const { app,BrowserWindow,net, ipcMain, protocol } = require("electron");
+const { app,BrowserWindow,net, ipcMain, protocol,shell } = require("electron");
 const path = require("path");
+const os = require("os");
+const fs = require("node:fs");
 
 let win;
 let store;
@@ -39,6 +41,40 @@ ipcMain.handle("exit",(_) => {
   app.quit()
 });
 
+ipcMain.handle("open-external", async (_, url) => {
+  await shell.openExternal(url);
+});
+
+
+ipcMain.handle("download-image",async(_,data) => {
+  try {
+    const response = await net.fetch(data.url);
+    if (!response.ok) { return {success: false }; }
+
+    const buffer = Buffer.from(await response.arrayBuffer());
+    let picturesDir;
+    try {
+      picturesDir = app.getPath("pictures");
+    } catch (error) {
+      picturesDir = os.homedir();
+    }
+    const fileName = data.name;
+    const filePath = path.join(picturesDir, fileName);
+
+ 
+    fs.writeFileSync(filePath,buffer);
+
+    return {
+      name: fileName,
+      success: true
+    }
+
+
+  } catch(error) {
+    console.log("error: ",error);
+
+  }
+})
 
 
 
