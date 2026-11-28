@@ -1,5 +1,46 @@
 @if (menuSelected()) {
-  <app-menu (close)="this.menuSelected.set(false)"></app-menu>
+  <app-menu
+  (download)="onDownload()"
+  (close)="this.menuSelected.set(false)">
+  </app-menu>
+}
+
+@if (downloadService.currentDownloads().length > 0) {
+  <div class="download-container">
+      @for (download of downloadService.currentDownloads(); track $index) {
+        <app-download-popup [data]="download" (close)="onCloseDownloadPopup($event)"></app-download-popup>
+      }
+  </div>
+}
+
+@if (showInfo()) {
+  <div class="screen" (click)="showInfo.set(false)"></div>
+  <div class="info-container">
+    <div class="info-items">
+
+      <div class="info-item">
+        <span class="info-label">Created At</span>
+        <span>{{ settings.getBetterDateFormat() }}</span>
+      </div>
+
+      <div class="info-item">
+        <span class="info-label">Image url</span>
+        <a (click)="onOpenImageUrl()">
+        @if (settings.currentCatImageData().url.length > maxUrlLength) {
+          {{ settings.currentCatImageData().url.slice(0,maxUrlLength) + "..."}}
+        }@else {
+          {{ settings.currentCatImageData() }}
+        }
+        </a>
+      </div>
+
+
+      <div class="info-item">
+        <span class="info-label">Api</span>
+        <a (click)="onOpenApiUrl()">{{ api.baseUrl() }}</a>
+      </div>
+    </div>
+  </div>
 }
 
 <div class="container">
