@@ -12,6 +12,8 @@
   --accent-color: #3584e4;
   --accent-hover: #62a0ea;
   --text-color: #ffffff;
+  --ghost: rgba(255, 255, 255, 0.1);
+  --ghost-hover: rgba(255, 255, 255, 0.15);
   --text-muted: #9a9996;
   --border-color: #404040;
   --border-color-rgb: 64, 64, 64;
@@ -176,6 +178,12 @@ img {
 
 span {
   user-select: none;
+}
+
+a {
+  color: var(--accent-hover);
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 input {
