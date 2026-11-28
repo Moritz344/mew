@@ -1,4 +1,4 @@
-import { Component, EventEmitter,Output } from '@angular/core';
+import { Component, EventEmitter,Output,inject } from '@angular/core';
 
 @Component({
   selector: 'app-menu',
@@ -8,6 +8,7 @@ import { Component, EventEmitter,Output } from '@angular/core';
 })
 export class Menu {
   @Output() close = new EventEmitter<void>();
+  @Output() download = new EventEmitter<void>();
 
   constructor() {}
 
@@ -15,8 +16,11 @@ export class Menu {
 
   onExit() {}
 
-  onClose() {
+  onDownload() {
+    this.download.emit();
     this.close.emit();
   }
+
+
 
 }
