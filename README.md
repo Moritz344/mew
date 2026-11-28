@@ -1,4 +1,4 @@
-# random-cat
+# Mew
 This app displays random cat images from the CATAAS (https://cataas.com/#api) API.
 > [!WARNING]
 > **This project is a work in progress. Expect changes and possible instability.**
