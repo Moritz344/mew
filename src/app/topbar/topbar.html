@@ -1,6 +1,7 @@
 @if (menuSelected()) {
   <app-menu
   (download)="onDownload()"
+  (about)="settings.showAboutDialog.set(true)"
   (close)="this.menuSelected.set(false)">
   </app-menu>
 }

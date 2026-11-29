@@ -9,10 +9,14 @@ import { Component, EventEmitter,Output,inject } from '@angular/core';
 export class Menu {
   @Output() close = new EventEmitter<void>();
   @Output() download = new EventEmitter<void>();
+  @Output() about = new EventEmitter<void>();
 
   constructor() {}
 
-  onAbout() {}
+  onAbout() {
+    this.about.emit();
+    this.close.emit();
+  }
 
   onExit() {}
 

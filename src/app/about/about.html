@@ -1,0 +1,17 @@
+<div class="screen" (click)="onClose()">
+  </div>
+  <div class="container">
+    <div class="container-content">
+        <img src="mew_icon.png">
+        <h1 style="margin: 0px">{{ aboutData().name }} </h1>
+        <p style="margin-bottom: 10px">{{ aboutData().author }}</p>
+        <p class="version">{{ aboutData().version }} </p>
+    </div>
+
+    <div class="close" (click)="onClose()">
+      <button>
+        <img src="close.svg">
+      </button>
+    </div>
+</div>
+
