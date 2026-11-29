@@ -11,6 +11,7 @@
   --surface-color: #2d2d2d;
   --accent-color: #3584e4;
   --accent-hover: #62a0ea;
+  --accent-hover-rgb: 98, 160, 234;
   --text-color: #ffffff;
   --ghost: rgba(255, 255, 255, 0.1);
   --ghost-hover: rgba(255, 255, 255, 0.15);
