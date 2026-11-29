@@ -14,6 +14,7 @@ export class Settings {
     url: ""
   });
   public isLoading = signal<boolean>(true);
+  public showAboutDialog = signal<boolean>(false);
 
   getBetterDateFormat() {
         return new Date(this.currentCatImageData().created_at).toLocaleDateString()
