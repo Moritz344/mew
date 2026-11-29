@@ -45,6 +45,22 @@ ipcMain.handle("open-external", async (_, url) => {
   await shell.openExternal(url);
 });
 
+ipcMain.handle("get-about-data",() => {
+    try {
+      const pkg = JSON.parse(fs.readFileSync(path.join(__dirname,"package.json")));
+
+      return {
+          name: pkg.name,
+          version: pkg.version,
+          description: pkg.description,
+          author: pkg.author
+        }
+    } catch (error) {
+      console.log("error:", error);
+    }
+
+
+})
 
 ipcMain.handle("download-image",async(_,data) => {
   try {

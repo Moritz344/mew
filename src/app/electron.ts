@@ -15,5 +15,9 @@ export class Electron {
     return await (window as any).electronAPI.openExternal(url);
   }
 
+  async getAboutData() {
+    return await (window as any).electronAPI.getAboutData();
+  }
+
 
 }
