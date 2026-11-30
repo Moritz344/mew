@@ -4,13 +4,6 @@ const os = require("os");
 const fs = require("node:fs");
 
 let win;
-let store;
-
-
-async function initStore() {
-  const StoreModule = await import("electron-store");
-  store = new StoreModule.default();
-}
 
 function createWindow() {
   win = new BrowserWindow({
@@ -30,7 +23,7 @@ function loadAngularRoute(window, route = "") {
   if (process.env.ELECTRON_DEV) {
     window.loadURL(`http://localhost:4200/#/${route}`);
   } else {
-    window.loadFile(path.join(__dirname, 'dist/random-bird/browser/index.html'), {
+    window.loadFile(path.join(__dirname, 'dist/mew/browser/index.html'), {
       hash: route,
     });
   }
@@ -101,7 +94,6 @@ app.whenReady().then(async() => {
   });
   createWindow();
   loadAngularRoute(win);
-  //await initStore();
 });
 
 app.on("window-all-closed", () => {
