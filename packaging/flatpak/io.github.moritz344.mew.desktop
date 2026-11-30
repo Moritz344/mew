@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Mew
+Comment=View random cat images from the CATAAS API
+Icon=io.github.moritz344.mew
+Exec=mew
+Type=Application
+Categories=Graphics;Viewer;
+Keywords=cat;cats;image;viewer;random;
+StartupNotify=true
+StartupWMClass=mew
+Terminal=false

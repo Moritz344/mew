@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.moritz344.mew</id>
+
+  <name>Mew</name>
+  <summary>View random cat images from the CATAAS API</summary>
+
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+
+  <developer id="io.github.moritz344">
+    <name>Moritz Maier</name>
+  </developer>
+
+  <description>
+    <p>
+      Mew is a small desktop application that displays random cat images from the
+      CATAAS (Cat as a Service) API. It is built with Angular and Electron.
+    </p>
+    <p>Features:</p>
+    <ul>
+      <li>Show a random cat image</li>
+      <li>Load another random image</li>
+      <li>View information about the current image</li>
+      <li>Download the current image to your Pictures folder</li>
+    </ul>
+  </description>
+
+  <launchable type="desktop-id">io.github.moritz344.mew.desktop</launchable>
+
+  <url type="homepage">https://github.com/Moritz344/mew</url>
+  <url type="bugtracker">https://github.com/Moritz344/mew/issues</url>
+
+  <screenshots>
+    <screenshot type="default">
+      <image>https://github.com/user-attachments/assets/75a4f74b-b604-4037-a90c-c690f23a105c</image>
+      <caption>Main window</caption>
+    </screenshot>
+  </screenshots>
+
+  <content_rating type="oars-1.1" />
+
+  <releases>
+    <release version="0.0.1" date="2026-11-29">
+      <description>
+        <p>Initial release.</p>
+      </description>
+    </release>
+  </releases>
+</component>
