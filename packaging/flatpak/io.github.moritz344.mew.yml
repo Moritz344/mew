@@ -47,30 +47,15 @@ modules:
       - cp main.js preload.js package.json /app/mew/
       - install -Dm644 LICENSE /app/share/licenses/io.github.moritz344.mew/LICENSE
 
-      - install -Dm644 io.github.moritz344.mew.png /app/share/icons/hicolor/512x512/apps/io.github.moritz344.mew.png
-      - install -Dm644 io.github.moritz344.mew.desktop /app/share/applications/io.github.moritz344.mew.desktop
-      - install -Dm644 io.github.moritz344.mew.metainfo.xml /app/share/metainfo/io.github.moritz344.mew.metainfo.xml
+      - install -Dm644 packaging/flatpak/io.github.moritz344.mew.png /app/share/icons/hicolor/512x512/apps/io.github.moritz344.mew.png
+      - install -Dm644 packaging/flatpak/io.github.moritz344.mew.desktop /app/share/applications/io.github.moritz344.mew.desktop
+      - install -Dm644 packaging/flatpak/io.github.moritz344.mew.metainfo.xml /app/share/metainfo/io.github.moritz344.mew.metainfo.xml
       - install -Dm755 mew.sh /app/bin/mew
     sources:
-      - type: dir
-        path: ../../
-        skip:
-          - .git
-          - .angular
-          - .flatpak-builder
-          - node_modules
-          - dist
-          - packaging/flatpak/build-dir
-          - packaging/flatpak/.flatpak-builder
-
-      - type: file
-        path: io.github.moritz344.mew.desktop
-
-      - type: file
-        path: io.github.moritz344.mew.metainfo.xml
-
-      - type: file
-        path: io.github.moritz344.mew.png
+      - type: git
+        url: https://github.com/Moritz344/mew.git
+        tag: v0.0.2
+        commit: 770b7d0229a30cc7508e427f16a50224cc80d1b8
 
       - generated-sources.json
 
