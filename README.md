@@ -11,3 +11,9 @@ This app displays random cat images from the CATAAS (https://cataas.com/#api) AP
     <img width="940" height="748" alt="Bildschirmfoto vom 2026-11-29 22-31-41" src="https://github.com/user-attachments/assets/2a2e9c2b-026a-4058-89bb-f202356441f0" />
 
 </details>
+
+# Features
+- Show a random cat image
+- Load another random image
+- View information about the current image
+- Download the current image to your Pictures folder
