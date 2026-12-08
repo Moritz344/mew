@@ -38,6 +38,8 @@ modules:
       # Fail early instead of producing an app that zypak cannot launch.
       - test -x node_modules/electron/dist/electron
       - npm run build
+      # The built dist/ is static, so ship only runtime dependencies.
+      - npm prune --omit=dev
       - mkdir -p /app/mew
       - mkdir -p /app/share/applications
       - mkdir -p /app/share/metainfo
@@ -52,10 +54,20 @@ modules:
       - install -Dm644 packaging/flatpak/io.github.moritz344.mew.metainfo.xml /app/share/metainfo/io.github.moritz344.mew.metainfo.xml
       - install -Dm755 mew.sh /app/bin/mew
     sources:
-      - type: git
-        url: https://github.com/Moritz344/mew.git
-        tag: v0.0.2
-        commit: 770b7d0229a30cc7508e427f16a50224cc80d1b8
+      # Build the current checkout so packaging fixes (metainfo version, main.js)
+      # are included without having to move the v0.0.2 tag.
+      - type: dir
+        path: ../../
+        skip:
+          - .git
+          - .angular
+          - .flatpak-builder
+          - node_modules
+          - dist
+          - packaging/flatpak/build-dir
+          - packaging/flatpak/.flatpak-builder
+          - packaging/flatpak/repo
+          - packaging/flatpak/generated-sources.json
 
       - generated-sources.json
 
